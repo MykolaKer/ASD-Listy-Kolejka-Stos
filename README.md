@@ -64,6 +64,28 @@ None
 | `QueueFIFO` | Kolejka, w której pierwszy dodany element jest pobierany jako pierwszy (First In, First Out). |
 | `StackLIFO` | Stos, w którym ostatni dodany element jest pobierany jako pierwszy (Last In, First Out). |
 
+## Dziedziczenie i ponowne wykorzystanie kodu
+
+Hierarchia klas list:
+
+```text
+SinglyLinkedList
+├── DoublyLinkedList
+│   └── CircularDoublyLinkedList
+└── CircularSinglyLinkedList
+```
+
+Klasa `Node` jest osobną klasą wykorzystywaną przez wszystkie listy. Klasa bazowa `SinglyLinkedList` przechowuje odwołania `head`, `tail` oraz licznik `_size`.
+
+- `DoublyLinkedList` dziedziczy konstruktor, metody `find()`, `to_list()` i `count_elements()`. Metody dodawania i usuwania zostały przedefiniowane, aby aktualizować również połączenia `previous_node`. Dodano metodę `to_list_reverse()`.
+- `CircularSinglyLinkedList` wykorzystuje metody dodawania z klasy bazowej przez `super()`, a następnie łączy ostatni węzeł z pierwszym. Metody usuwania, wyszukiwania i odczytu dostosowano do budowy cyklicznej. Konstruktor i `count_elements()` pozostają odziedziczone.
+- `CircularDoublyLinkedList` dziedziczy po `DoublyLinkedList`. Przy dodawaniu i usuwaniu elementów na początku lub końcu korzysta z metod klasy nadrzędnej, a metoda `_link_ends()` przywraca oba połączenia cykliczne. Metody `find()`, `remove_value()`, `to_list()` i `to_list_reverse()` dostosowano do listy cyklicznej. Konstruktor i licznik są odziedziczone.
+
+W listach cyklicznych wyszukiwanie i odczyt wartości ograniczono do `_size` elementów. Dzięki temu przejście kończy się po jednym pełnym obiegu.
+
+Klasy `QueueFIFO` oraz `StackLIFO` nie dziedziczą po klasach list. Każda z nich przechowuje własny obiekt `SinglyLinkedList` w polu `_list` i korzysta z jego metod (kompozycja).
+
+
 ## Dostępne operacje
 
 ### Listy wiązane
